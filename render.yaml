@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: smart-student-guide-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m zipfile -e smart-student-guide_render.zip .
+    startCommand: python server.py
+    envVars:
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
